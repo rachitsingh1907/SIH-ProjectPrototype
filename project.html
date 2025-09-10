@@ -1,0 +1,281 @@
+<!--
+SmartTimetablePrototype.html
+Static UI mockup for "Smart Classroom & Timetable Scheduler" presentation.
+- Role-based dashboards: Admin, Scheduler, Reviewer, Faculty.
+- Uses TailwindCSS CDN for styling.
+- Demo interactions only (no backend).
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Timetable Prototype</title>
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+    <div class="max-w-6xl mx-auto p-6">
+        <!-- Landing Page -->
+        <section id="landing">
+            <h1 class="text-3xl font-bold mb-4">Smart Timetable — Prototype</h1>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Institute Selection -->
+                <div class="bg-white rounded-2xl shadow p-4 md:col-span-2">
+                    <h2 class="font-semibold mb-3">Select your institute</h2>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between border rounded p-3">
+                            <span>Global Tech Institute</span>
+                            <button class="bg-indigo-600 text-white px-3 py-1 rounded"
+                                onclick="gotoLogin('Global Tech Institute')">Select</button>
+                        </div>
+                        <div class="flex items-center justify-between border rounded p-3">
+                            <span>Sunrise Engineering College</span>
+                            <button class="bg-indigo-600 text-white px-3 py-1 rounded"
+                                onclick="gotoLogin('Sunrise Engineering College')">Select</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Register -->
+                <div class="bg-white rounded-2xl shadow p-4">
+                    <h2 class="font-semibold mb-3">Register new institute</h2>
+                    <input id="newInst" placeholder="Institute name" class="w-full border rounded p-2 mb-3">
+                    <button class="bg-violet-600 text-white px-3 py-1 rounded"
+                        onclick="registerInstitute()">Register</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login" class="hidden">
+            <div class="bg-white rounded-2xl shadow p-6 max-w-md mx-auto">
+                <h2 class="text-xl font-bold mb-4" id="instName">Login</h2>
+                <input id="username" placeholder="Your name" class="w-full border rounded p-2 mb-3">
+                <select id="role" class="w-full border rounded p-2 mb-3">
+                    <option>Admin</option>
+                    <option>Scheduler</option>
+                    <option>Reviewer</option>
+                    <option>Faculty </option>
+                </select>
+                <div class="flex gap-3">
+                    <button class="bg-indigo-600 text-white px-4 py-2 rounded" onclick="gotoDashboard()">Enter</button>
+                    <button class="bg-gray-300 px-4 py-2 rounded" onclick="goBack('login')">Back</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="adminDashboard" class="hidden">
+            <div
+                class="bg-gradient-to-r from-indigo-600 to-violet-500 text-white p-4 rounded-xl mb-4 flex justify-between">
+                <span id="adminInst"></span><span id="adminUser"></span>
+            </div>
+            <button class="mb-4 bg-gray-300 px-4 py-2 rounded" onclick="goBack('adminDashboard')">Back</button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl shadow p-4">
+                    <h3 class="font-semibold mb-3">Institute Summary</h3>
+                    <p>Total Faculty: 3</p>
+                    <p>Classrooms: 18</p>
+                    <p>Batches: 6</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow p-4">
+                    <h3 class="font-semibold mb-3">Absence Log</h3>
+                    <div id="absentLog" class="text-sm text-gray-600 space-y-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scheduler Dashboard -->
+        <section id="schedulerDashboard" class="hidden">
+            <div
+                class="bg-gradient-to-r from-indigo-600 to-violet-500 text-white p-4 rounded-xl mb-4 flex justify-between">
+                <span id="schedulerInst"></span><span id="schedulerUser"></span>
+            </div>
+            <button class="mb-4 bg-gray-300 px-4 py-2 rounded" onclick="goBack('schedulerDashboard')">Back</button>
+            <div class="grid grid-cols-1 gap-6">
+                <div class="bg-white rounded-2xl shadow p-4">
+                    <h3 class="font-semibold mb-3">Upload CSV (Demo)</h3>
+                    <input type="file" onchange="previewCSV(event)" class="mb-3">
+                    <table id="csvPreview" class="w-full text-sm border"></table>
+                </div>
+                <div class="bg-white rounded-2xl shadow p-4">
+                    <h3 class="font-semibold mb-3">Generate Timetable</h3>
+                    <button class="bg-indigo-600 text-white px-3 py-1 rounded"
+                        onclick="showPage('timetable')">Generate</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviewer Dashboard -->
+        <section id="reviewerDashboard" class="hidden">
+            <div
+                class="bg-gradient-to-r from-indigo-600 to-violet-500 text-white p-4 rounded-xl mb-4 flex justify-between">
+                <span id="reviewerInst"></span><span id="reviewerUser"></span>
+            </div>
+            <button class="mb-4 bg-gray-300 px-4 py-2 rounded" onclick="goBack('reviewerDashboard')">Back</button>
+            <div class="bg-white rounded-2xl shadow p-4">
+                <h3 class="font-semibold mb-3">Review Timetable</h3>
+                <table class="w-full border text-sm mb-3">
+                    <tr>
+                        <th class="p-2 border">Day/Slot</th>
+                        <th class="p-2 border">9:00</th>
+                        <th class="p-2 border">10:00</th>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border">Mon</td>
+                        <td class="p-2 border">Math</td>
+                        <td class="p-2 border">DBMS</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border">Tue</td>
+                        <td class="p-2 border">OS</td>
+                        <td class="p-2 border">Networks</td>
+                    </tr>
+                </table>
+                <div class="flex gap-2">
+                    <button class="bg-green-600 text-white px-3 py-1 rounded"
+                        onclick="alert('Approved!')">Approve</button>
+                    <button class="bg-red-600 text-white px-3 py-1 rounded" onclick="alert('Rejected!')">Reject</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faculty Dashboard -->
+        <section id="facultyDashboard" class="hidden">
+            <div
+                class="bg-gradient-to-r from-indigo-600 to-violet-500 text-white p-4 rounded-xl mb-4 flex justify-between">
+                <span id="facultyInst"></span><span id="facultyUser"></span>
+            </div>
+            <button class="mb-4 bg-gray-300 px-4 py-2 rounded" onclick="goBack('facultyDashboard')">Back</button>
+            <div class="bg-white rounded-2xl shadow p-4">
+                <h3 class="font-semibold mb-3">Your Timetable</h3>
+                <table class="w-full border text-sm">
+                    <tr>
+                        <th class="p-2 border">Day/Slot</th>
+                        <th class="p-2 border">9:00</th>
+                        <th class="p-2 border">10:00</th>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border">Mon</td>
+                        <td class="p-2 border">Math</td>
+                        <td class="p-2 border text-red-600">DBMS (Absent)</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border">Tue</td>
+                        <td class="p-2 border">OS</td>
+                        <td class="p-2 border">Networks</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- Timetable (Shared for Scheduler/Reviewer) -->
+        <section id="timetable" class="hidden">
+            <div class="bg-white rounded-2xl shadow p-6">
+                <h2 class="font-semibold mb-3">Generated Timetable (Mock)</h2>
+                <button class="mb-3 bg-gray-300 px-4 py-2 rounded" onclick="goBack('timetable')">Back</button>
+                <table class="w-full border text-sm">
+                    <tr>
+                        <th class="p-2 border">Day/Slot</th>
+                        <th class="p-2 border">9:00</th>
+                        <th class="p-2 border">10:00</th>
+                        <th class="p-2 border">11:00</th>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border">Mon</td>
+                        <td class="p-2 border">Math<br><span class="text-xs">Dr. Priya</span></td>
+                        <td class="p-2 border">DBMS<br><span class="text-xs text-red-600">Mr. Rohit Absent</span></td>
+                        <td class="p-2 border">AI</td>
+                    </tr>
+                    <tr>
+                        <td class="p-2 border">Tue</td>
+                        <td class="p-2 border">OS<br><span class="text-xs">Mr. Rohit</span></td>
+                        <td class="p-2 border">Networks<br><span class="text-xs">Ms. Anjali</span></td>
+                        <td class="p-2 border">Free</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let currentInst = '';
+        let currentUser = '';
+        let currentRole = '';
+
+        function gotoLogin(inst) {
+            if (!inst || inst.trim() === '') return alert('Enter institute name');
+            currentInst = inst;
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('login').classList.remove('hidden');
+            document.getElementById('instName').innerText = 'Login — ' + inst;
+        }
+
+        function registerInstitute() {
+            const name = document.getElementById('newInst').value;
+            if (!name.trim()) return alert('Please enter a valid institute name');
+            gotoLogin(name.trim());
+        }
+
+        function gotoDashboard() {
+            currentUser = document.getElementById('username').value || 'Guest';
+            currentRole = document.getElementById('role').value;
+            document.getElementById('login').classList.add('hidden');
+            if (currentRole === 'Admin') {
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                document.getElementById('adminInst').innerText = currentInst;
+                document.getElementById('adminUser').innerText = currentUser + ' • Admin';
+            } else if (currentRole === 'Scheduler') {
+                document.getElementById('schedulerDashboard').classList.remove('hidden');
+                document.getElementById('schedulerInst').innerText = currentInst;
+                document.getElementById('schedulerUser').innerText = currentUser + ' • Scheduler';
+            } else if (currentRole === 'Reviewer') {
+                document.getElementById('reviewerDashboard').classList.remove('hidden');
+                document.getElementById('reviewerInst').innerText = currentInst;
+                document.getElementById('reviewerUser').innerText = currentUser + ' • Reviewer';
+            } else if (currentRole === 'Faculty Member') {
+                document.getElementById('facultyDashboard').classList.remove('hidden');
+                document.getElementById('facultyInst').innerText = currentInst;
+                document.getElementById('facultyUser').innerText = currentUser + ' • Faculty';
+                // simulate absence notification to Admin
+                const log = `${currentUser} absent during DBMS (10:00 - 11:00, Mon)`;
+                document.getElementById('absentLog').innerHTML += `<div>${log}</div>`;
+            }
+        }
+
+        function showPage(page) {
+            ['timetable'].forEach(p => document.getElementById(p).classList.add('hidden'));
+            document.getElementById(page).classList.remove('hidden');
+        }
+
+        function previewCSV(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const lines = e.target.result.trim().split(/\r?\n/);
+                if (lines.length < 1) return alert('CSV file is empty');
+                let html = '<tr>' + lines[0].split(',').map(h => '<th class="p-1 border">' + h + '</th>').join('') + '</tr>';
+                for (let i = 1; i < Math.min(lines.length, 6); i++) {
+                    html += '<tr>' + lines[i].split(',').map(v => '<td class="p-1 border">' + v + '</td>').join('') + '</tr>';
+                }
+                document.getElementById('csvPreview').innerHTML = html;
+            };
+            reader.readAsText(file);
+        }
+
+        function goBack(current) {
+            document.getElementById(current).classList.add('hidden');
+            if (current === 'login' || current === 'timetable') {
+                document.getElementById('landing').classList.remove('hidden');
+            } else {
+                document.getElementById('login').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>
