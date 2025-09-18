@@ -1,0 +1,310 @@
+/* Dark gradient background for all divs */
+body>div {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #f1f5f9;
+    border-radius: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Adjust text colors for better contrast */
+body>div h1,
+body>div h2,
+body>div h3,
+body>div p,
+body>div .small {
+    color: #f1f5f9;
+}
+
+/* Style inputs and selects for dark background */
+body>div input,
+body>div select {
+    background: rgba(30, 41, 59, 0.8);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body>div input:focus,
+body>div select:focus {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+}
+
+/* Style buttons for better visibility on dark background */
+body>div .btn {
+    color: white;
+}
+
+/* Adjust card styling for dark theme */
+body>div .card {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Table styling adjustments */
+body>div table {
+    background: rgba(30, 41, 59, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body>div th,
+body>div td {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Custom gradient header adjustments */
+body>div .custom-gradient {
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Front page specific styling */
+#front {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Back button styling for dark theme */
+body>div button[onclick*="showPage"]:not(.btn) {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body>div button[onclick*="showPage"]:not(.btn):hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+/* Glassmorphism cards */
+.card {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    color: rgb(48, 47, 47);
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.btn:hover::after {
+    transform: translateX(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1, #4338ca);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4338ca, #3730a3);
+    box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-green {
+    background: linear-gradient(135deg, #059669, #065f46);
+}
+
+.btn-green:hover {
+    background: linear-gradient(135deg, #065f46, #064e3b);
+    box-shadow: 0 6px 12px rgba(5, 150, 105, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-indigo {
+    background: linear-gradient(135deg, #4f46e5, #312e81);
+}
+
+.btn-indigo:hover {
+    background: linear-gradient(135deg, #312e81, #1e1b4b);
+    box-shadow: 0 6px 12px rgba(79, 70, 229, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Page transitions */
+.page {
+    transition: all 0.4s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+.small {
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    color: #f1f5f9;
+}
+
+th,
+td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.75rem;
+    text-align: center;
+}
+
+th {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: rgba(51, 65, 85, 0.5);
+}
+
+/* Inputs and selects */
+input,
+select {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    color: #f1f5f9;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    background: rgba(30, 41, 59, 0.95);
+}
+
+/* Custom gradient headers */
+.custom-gradient {
+    background: linear-gradient(90deg, #1e3a8a, #2563eb);
+    color: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Front page styling */
+#front {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+h1,
+h2,
+h3 {
+    background: linear-gradient(135deg, #6366f1, #2563eb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    body>div {
+        width: 100% !important;
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+
+    table {
+        font-size: 0.75rem;
+    }
+
+    th,
+    td {
+        padding: 0.5rem;
+    }
+}

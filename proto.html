@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="proto.css">
+    <script src="proto.js"></script>
+</head>
+
+<body>
+    <div id="front" class="w-[400px] bg-white rounded-3xl shadow-xl p-8 text-center">
+        <h1 class="text-3xl font-extrabold mb-4">Smart Scheduler</h1>
+        <p class="small mb-6">Classroom & Timetable Management</p>
+        <button onclick="showPage('register')" class="btn btn-primary w-full">Get Started</button>
+    </div>
+
+    <div id="register" class="w-[500px] bg-white rounded-3xl shadow-2xl p-8 hidden">
+        <h2 class="text-2xl font-bold text-center mb-6">Register Your Institute</h2>
+        <div class="card mb-4" style="background:#eff6ff">
+            <h3 class="font-semibold">Register College</h3>
+            <input id="collegeName" placeholder="College Name" class="w-full p-3 mb-2" />
+            <button onclick="validateAndShowDept('college')" class="btn btn-primary w-full">Register College</button>
+        </div>
+
+        <div class="card mb-4" style="background:#ecfdf5">
+            <h3 class="font-semibold">Register School</h3>
+            <input id="schoolName" placeholder="School Name" class="w-full p-3 mb-2" />
+            <button onclick="validateAndShowDept('school')" class="btn btn-green w-full">Register School</button>
+        </div>
+
+        <button onclick="showPage('front')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+    <div id="schoolRoles" class="w-[400px] bg-white rounded-3xl shadow-xl p-8 text-center hidden">
+        <h2 class="text-2xl font-bold mb-6">Select Your Role</h2>
+
+        <button onclick="showPage('loginAdmin')" class="btn btn-primary w-full mb-2">Admin</button>
+        <button onclick="showPage('loginPrincipal')" class="btn btn-indigo w-full mb-2">Principal</button>
+        <button onclick="showPage('loginFaculty')" class="btn btn-green w-full">Faculty</button>
+
+        <button onclick="showPage('register')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+
+    <div id="department" class="w-[400px] bg-white rounded-3xl shadow-xl p-8 text-center hidden">
+        <h2 id="instituteNameDisplay" class="text-xl font-bold mb-4"></h2>
+        <h2 class="text-2xl font-bold mb-6">Select Your Department</h2>
+
+        <select id="departmentSelect" class="w-full p-3 mb-4" onchange="handleDepartmentChange()">
+            <option value=""></option>
+            <!-- College departments will be populated here -->
+        </select>
+
+        <div id="roleButtons" class="space-y-4 hidden">
+            <button onclick="showDeptLogin('director')" class="btn btn-indigo w-full mb-2"
+                id="directorRoleBtn">Director</button>
+            <button onclick="showDeptLogin('principal')" class="btn btn-indigo w-full mb-2 hidden"
+                id="principalRoleBtn">Principal</button>
+            <button onclick="showDeptLogin('admin')" class="btn btn-primary w-full mb-2">Admin</button>
+            <button onclick="showDeptLogin('faculty')" class="btn btn-green w-full">Faculty</button>
+        </div>
+
+        <button onclick="showPage('register')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+    <div id="loginDirector" class="hidden w-[400px] bg-white rounded-3xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-center">Director Login</h2>
+        <input id="directorUser" placeholder="Username / Email" class="w-full p-3 mb-3" />
+        <input id="directorPass" placeholder="Password" type="password" class="w-full p-3 mb-6" />
+        <button onclick="showDashboard('director')" class="btn btn-indigo w-full">Login</button>
+        <button onclick="showPage('department')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+    <div id="loginPrincipal" class="hidden w-[400px] bg-white rounded-3xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-center">Principal Login</h2>
+        <input id="principalUser" placeholder="Username / Email" class="w-full p-3 mb-3" />
+        <input id="principalPass" placeholder="Password" type="password" class="w-full p-3 mb-6" />
+        <button onclick="showDashboard('principal')" class="btn btn-indigo w-full">Login</button>
+        <button onclick="showPage('schoolRoles')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+    <div id="loginAdmin" class="hidden w-[400px] bg-white rounded-3xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-center">Admin Login</h2>
+        <input id="adminUser" placeholder="Username / Email" class="w-full p-3 mb-3" />
+        <input id="adminPass" placeholder="Password" type="password" class="w-full p-3 mb-6" />
+        <button onclick="showDashboard('admin')" class="btn btn-primary w-full">Login</button>
+        <button onclick="showPage('department')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+    <div id="loginFaculty" class="hidden w-[400px] bg-white rounded-3xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-center">Faculty Login</h2>
+        <input id="facultyUser" placeholder="Username / Email" class="w-full p-3 mb-3" />
+        <input id="facultyPass" placeholder="Password" type="password" class="w-full p-3 mb-6" />
+        <button onclick="showDashboard('faculty')" class="btn btn-green w-full">Login</button>
+        <button onclick="showPage('department')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+    <div id="loginSchool" class="hidden w-[400px] bg-white rounded-3xl shadow-xl p-8">
+        <h2 class="text-2xl font-bold mb-6 text-center">School Admin / Principal Login</h2>
+        <input id="schoolUser" placeholder="Username / Email" class="w-full p-3 mb-3" />
+        <input id="schoolPass" placeholder="Password" type="password" class="w-full p-3 mb-6" />
+        <div class="flex gap-6">
+            <button onclick="showDashboard('schoolPrincipal')" class="btn btn-indigo w-full">Principal View</button>
+            <button onclick="showDashboard('schoolAdmin')" class="btn btn-primary w-full">Admin View</button>
+        </div>
+        <button onclick="showPage('register')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+    </div>
+
+    <div id="dashboardDirector" class="hidden w-full max-w-6xl mx-auto">
+        <div class="custom-gradient text-white p-6 rounded-3xl mb-6 flex justify-between items-center">
+            <span id="directorInst" class="text-xl font-bold">Institute Director</span>
+            <span id="directorName" class="text-lg">Director User</span>
+        </div>
+        <button onclick="showPage('loginDirector')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+
+        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
+            <div class="card">
+                <h3 class="font-semibold">Overview</h3>
+                <p class="small">Total Faculty: 120</p>
+                <p class="small">Departments: 6</p>
+                <p class="small">Students: 3000</p>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">Manage All Timetables</h3>
+                <p class="small">As director you can view & manage all generated timetables below.</p>
+                <div class="mt-4">
+                    <button class="btn btn-indigo w-full" onclick="showAllTimetables()">View All Timetables</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardPrincipal" class="hidden w-full max-w-6xl mx-auto">
+        <div class="custom-gradient text-white p-6 rounded-3xl mb-6 flex justify-between items-center">
+            <span class="text-xl font-bold">School Principal</span>
+            <span id="principalName" class="text-lg">Principal User</span>
+        </div>
+        <button onclick="showPage('loginPrincipal')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
+            <div class="card">
+                <h3 class="font-semibold">Timetable Management</h3>
+                <p class="small">Same as director — view all timetables and manage school-level settings.</p>
+                <button class="btn btn-indigo w-full mt-3" onclick="showAllTimetables()">View / Manage
+                    Timetables</button>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">Upload / Manage CSV (Principal)</h3>
+                <p class="small">Upload school CSV for bulk lecture data.</p>
+                <input type="file" onchange="previewCSV(event,'schoolPrincipal')" class="mb-3" />
+                <div id="csvPreviewSchoolPrincipal" class="small"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardSchoolPrincipal" class="hidden w-full max-w-6xl mx-auto">
+        <div class="custom-gradient text-white p-6 rounded-3xl mb-6 flex justify-between items-center">
+            <span class="text-xl font-bold">School Principal</span>
+            <span id="schoolPrincipalName" class="text-lg">School Principal</span>
+        </div>
+        <button onclick="showPage('loginSchool')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+
+        <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
+            <div class="card">
+                <h3 class="font-semibold">Timetable Management</h3>
+                <p class="small">Same as director — view all timetables and manage school-level settings.</p>
+                <button class="btn btn-indigo w-full mt-3" onclick="showAllTimetables()">View / Manage
+                    Timetables</button>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">Upload / Manage CSV (School Principal)</h3>
+                <p class="small">Upload school CSV for bulk lecture data.</p>
+                <input type="file" onchange="previewCSV(event,'schoolPrincipal')" class="mb-3" />
+                <div id="csvPreviewSchoolPrincipal" class="small"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardAdmin" class="hidden w-full max-w-6xl mx-auto">
+        <div class="bg-gradient-to-r"
+            style="background:linear-gradient(90deg,#4f46e5,#2563eb);color:#fff;padding:1rem;border-radius:1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+            <span id="adminInst" class="text-xl font-bold"></span>
+            <span id="adminName" class="text-lg">Admin • Admin</span>
+        </div>
+        <button onclick="showPage('loginAdmin')" class="mb-6 p-3">Back</button>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem">
+            <div class="card">
+                <h3 class="font-semibold">Upload Faculty / Lecture Data (CSV)</h3>
+                <p class="small">CSV columns recommended: faculty,semester,day,time,subject,section,duration (mins)</p>
+                <input type="file" onchange="previewCSV(event,'admin')" class="mb-3" />
+                <div id="csvPreview" class="small"></div>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">Classroom Settings</h3>
+                <input id="lectureDuration" placeholder="Default Lecture Duration (mins)" type="number"
+                    class="w-full p-3 mb-2" />
+                <input id="labDuration" placeholder="Lab Duration (mins)" type="number" class="w-full p-3 mb-2" />
+                <input id="lunchDuration" placeholder="Lunch Duration (mins)" type="number" class="w-full p-3 mb-2" />
+                <input id="noOfSections" placeholder="No. of Sections" type="number" class="w-full p-3 mb-2" />
+                <button onclick="saveClassroomSettings()" class="btn btn-primary w-full">Save Settings</button>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">Generate Timetable</h3>
+                <input id="generateSection" placeholder="Section (eg A)" class="w-full p-3 mb-2" />
+                <button onclick="generateTimetable(document.getElementById('generateSection').value || 'A')"
+                    class="btn btn-indigo w-full mb-2">Generate</button>
+                <button onclick="generateAlternate()" class="btn btn-green w-full">Generate Alternate</button>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">Absence / Notifications</h3>
+                <div id="absentLog" class="small">No absences yet.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardSchoolAdmin" class="hidden w-full max-w-6xl mx-auto">
+        <div
+            style="background:linear-gradient(90deg,#3b82f6,#06b6d4);color:#fff;padding:1rem;border-radius:1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+            <span class="text-xl font-bold">School Admin</span>
+            <span id="schoolAdminName" class="text-lg">School Admin</span>
+        </div>
+        <button onclick="showPage('loginSchool')"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem">
+            <div class="card">
+                <h3 class="font-semibold">Upload CSV (School)</h3>
+                <p class="small">Include per-lecture duration and other info in CSV.</p>
+                <input type="file" onchange="previewCSV(event,'schoolAdmin')" class="mb-3" />
+                <div id="csvPreviewSchoolAdmin" class="small"></div>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">School Schedule Settings</h3>
+                <input id="schoolLectureDuration" placeholder="Lecture Duration (mins)" type="number"
+                    class="w-full p-3 mb-2" />
+                <input id="schoolLunchDuration" placeholder="Lunch Duration (mins)" type="number"
+                    class="w-full p-3 mb-2" />
+                <button onclick="saveSchoolSettings()" class="btn btn-primary w-full">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardFaculty" class="hidden w-full max-w-6xl mx-auto">
+        <div
+            style="background:linear-gradient(90deg,#16a34a,#10b981);color:#fff;padding:1rem;border-radius:1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center">
+            <span id="facultyInst" class="text-xl font-bold">Faculty Dashboard</span>
+            <span id="facultyName" class="text-lg">Faculty User</span>
+        </div>
+        <button onclick="showPage('loginFaculty')" class="mb-6 p-3">Back</button>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem">
+            <div class="card">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="font-semibold">My Timetable</h3>
+                    <div>
+                        <label class="small">Semester:</label>
+                        <select id="facultySemester" onchange="renderFacultyTimetable()" class="p-2">
+                            <option value="Sem1">Sem 1</option>
+                            <option value="Sem2">Sem 2</option>
+                            <option value="Sem3">Sem 3</option>
+                            <option value="Sem4">Sem 4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <table id="facultyTimetableTable" class="small">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>9:00</th>
+                            <th>10:00</th>
+                            <th>11:00</th>
+                            <th>12:00</th>
+                            <th>1:00</th>
+                        </tr>
+                    </thead>
+                    <tbody id="facultyTimetableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold">Engagement</h3>
+                <p class="small">Select day to view lectures, check who's free, inform admin</p>
+
+                <label class="small">Select Day</label>
+                <select id="engageDay" class="w-full p-3 mb-2">
+                    <option>Mon</option>
+                    <option>Tue</option>
+                    <option>Wed</option>
+                    <option>Thu</option>
+                    <option>Fri</option>
+                    <option>Sat</option>
+                </select>
+
+                <button onclick="viewLecturesForDay()" class="btn btn-indigo w-full mb-2">View Lectures</button>
+                <button onclick="checkWhosFree()" class="btn btn-primary w-full mb-2">Check Who's Free</button>
+                <button onclick="informAdmin()" class="btn btn-green w-full">Inform Admin</button>
+
+                <div id="engageOutput" class="small mt-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="timetableAll" class="hidden w-full max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+        <h2 class="font-bold text-2xl text-blue-700 mb-4">All Generated Timetables</h2>
+        <button onclick="showPreviousDashboard()"
+            class="mt-4 w-32 px-3 py-1 rounded-full text-white text-sm bg-blue-600 hover:bg-blue-700 transition-colors duration-300">
+            Back
+        </button>
+        <div id="allTimetablesContainer" class="small"></div>
+    </div>
+
+    <div id="timetable" class="hidden w-full max-w-5xl mx-auto bg-white rounded-3xl shadow-2xl p-8">
+        <h2 class="font-bold text-2xl text-blue-700 mb-4">Generated Timetable</h2>
+        <button onclick="showPage('dashboardAdmin')" class="mb-6 p-3">Back to Admin Dashboard</button>
+        <table class="w-full border-collapse text-sm text-center rounded-lg overflow-hidden">
+            <thead class="bg-blue-600 text-white">
+                <tr>
+                    <th class="p-3">Day</th>
+                    <th class="p-3">9:00</th>
+                    <th class="p-3">10:00</th>
+                    <th class="p-3">11:00</th>
+                    <th class="p-3">12:00</th>
+                    <th class="p-3">1:00</th>
+                </tr>
+            </thead>
+            <tbody id="timetableBody" class="bg-blue-50 text-gray-700"></tbody>
+        </table>
+    </div>
+
+    <script src="proto.js"></script>
+</body>
+
+</html>
